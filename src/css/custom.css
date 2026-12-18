@@ -1,0 +1,442 @@
+/**
+ * SecureNomad global styles
+ * Infima 변수 override + 자체 호스팅 폰트 + 가독성/표/코드/안내박스/카드
+ */
+
+/* ===== 폰트: Pretendard (자체 호스팅) ===== */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+
+/* ===== 라이트 모드 ===== */
+:root {
+  /* 브랜드 색(로고 파랑) */
+  --ifm-color-primary: #2f6fb3;
+  --ifm-color-primary-dark: #2b64a2;
+  --ifm-color-primary-darker: #295f99;
+  --ifm-color-primary-darkest: #224e7e;
+  --ifm-color-primary-light: #377ac0;
+  --ifm-color-primary-lighter: #4484c6;
+  --ifm-color-primary-lightest: #6499d1;
+
+  /* 폰트 */
+  --ifm-font-family-base: 'Pretendard Variable', Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Malgun Gothic',
+    'Apple SD Gothic Neo', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', 'D2Coding', ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 가독성 */
+  --ifm-line-height-base: 1.75;
+  --ifm-heading-line-height: 1.35;
+  --ifm-heading-font-weight: 700;
+
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+
+  /* 인라인 코드 */
+  --ifm-code-background: rgba(47, 111, 179, 0.1);
+  --ifm-code-color: #1f4e82;
+}
+
+/* ===== 다크 모드 ===== */
+[data-theme='dark'] {
+  --ifm-color-primary: #6ba3e6;
+  --ifm-color-primary-dark: #4f90de;
+  --ifm-color-primary-darker: #4186d9;
+  --ifm-color-primary-darkest: #2f6fb3;
+  --ifm-color-primary-light: #87b4eb;
+  --ifm-color-primary-lighter: #95bded;
+  --ifm-color-primary-lightest: #bcd4f3;
+
+  --ifm-background-color: #11161f;
+  --ifm-background-surface-color: #161c28;
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+  --ifm-code-background: rgba(107, 163, 230, 0.14);
+  --ifm-code-color: #cfe0f6;
+}
+
+/* ===== 라이트 톤 통일 (Patch First·대문과 동일한 쿨 블루-그레이) =====
+   브랜드(#2f6fb3)와 다크 모드는 이미 Patch First와 동일 → 라이트의
+   텍스트·그레이·테두리·링크만 Patch First 토큰에 맞춘다. */
+:root {
+  --ifm-font-color-base: #101828;
+  --ifm-heading-color: #0b1220;
+  --ifm-color-emphasis-100: #f3f6fb;
+  --ifm-color-emphasis-200: #e8ecf2;
+  --ifm-color-emphasis-300: #d5dce6;
+  --ifm-color-emphasis-400: #c2cbd9;
+  --ifm-color-emphasis-500: #8a97aa;
+  --ifm-color-emphasis-600: #667389;
+  --ifm-color-emphasis-700: #465468;
+  --ifm-color-emphasis-800: #2c3647;
+  --ifm-link-color: #2762a5;
+  --ifm-toc-border-color: #e8ecf2;
+  --ifm-table-border-color: #e8ecf2;
+  --ifm-table-stripe-background: #f5f7fa;
+  --ifm-code-color: #1f4e82;
+}
+
+/* ===== 본문 가독성 ===== */
+.markdown {
+  --ifm-h1-font-size: 2.1rem;
+  --ifm-h2-font-size: 1.55rem;
+  --ifm-h3-font-size: 1.25rem;
+}
+.markdown > h2 {
+  margin-top: 2.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+.markdown > h3 {
+  margin-top: 1.8rem;
+}
+.markdown p,
+.markdown li {
+  letter-spacing: -0.003em; /* 한글 자간 미세 보정 */
+}
+
+/* 인라인 코드 */
+code {
+  border: none;
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+}
+
+/* ===== 표 ===== */
+.markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--ifm-table-border-color);
+  border: none;
+}
+.markdown table thead {
+  background: var(--ifm-color-primary);
+}
+.markdown table thead th {
+  color: #fff;
+  border-color: var(--ifm-color-primary-dark);
+  font-weight: 600;
+}
+.markdown table th,
+.markdown table td {
+  border: 1px solid var(--ifm-table-border-color);
+}
+.markdown table tr:nth-child(2n) {
+  background-color: var(--ifm-table-stripe-background);
+}
+
+/* ===== 안내박스(Admonition) ===== */
+.theme-admonition {
+  border-radius: 10px;
+  border-left-width: 5px;
+}
+
+/* ===== 코드블록 ===== */
+.theme-code-block {
+  border-radius: 10px;
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+/* ===== Notes · News 글 제목 ===== */
+.blog-list-page article h2 {
+  font-size: 1.7rem;
+}
+.blog-post-page article header h1 {
+  font-size: 2.1rem;
+}
+
+/* ===== 첫 화면 카드 ===== */
+.home-intro {
+  font-size: 1.15rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 2rem;
+}
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+.home-card {
+  display: block;
+  padding: 1.25rem 1.3rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.home-card:hover {
+  border-color: var(--ifm-color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(47, 111, 179, 0.15);
+}
+/* 흰 배경에서 흰 카드가 묻히지 않도록: 테두리 강화 + 은은한 입체감 */
+.home-card {
+  border-color: var(--ifm-color-emphasis-300);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04),
+    0 2px 6px rgba(16, 24, 40, 0.05);
+}
+[data-theme='dark'] .home-card {
+  box-shadow: none;
+}
+.home-card__title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.4rem;
+}
+.home-card__desc {
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.6;
+}
+
+/* 블로그 사이드바 RSS 링크 */
+.blog-rss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-600);
+  text-decoration: none;
+}
+.blog-rss-link:hover {
+  color: var(--ifm-color-primary);
+}
+
+/* ===== 라벨 배지 (AI 보안 도구 비교 등) ===== */
+.badge {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.badge--green  { background: #e3f4e9; color: #1a7f44; }
+.badge--amber  { background: #fbeedb; color: #92650f; }
+.badge--red    { background: #fbe3e3; color: #b3261e; }
+.badge--blue   { background: #e4edfa; color: #2f6fb3; }
+.badge--gray   { background: #ebedf0; color: #49515c; }
+.badge--purple { background: #efe6f8; color: #7b3fb8; }
+[data-theme='dark'] .badge--green  { background: rgba(38,160,86,.22);  color: #7fdca0; }
+[data-theme='dark'] .badge--amber  { background: rgba(201,150,30,.22); color: #f0c674; }
+[data-theme='dark'] .badge--red    { background: rgba(224,91,91,.22);  color: #f3a6a6; }
+[data-theme='dark'] .badge--blue   { background: rgba(107,163,230,.22);color: #9ec3ef; }
+[data-theme='dark'] .badge--gray   { background: rgba(160,170,185,.2); color: #c2c9d4; }
+[data-theme='dark'] .badge--purple { background: rgba(155,100,220,.22);color: #c9a6ec; }
+
+/* ===== 첫 화면 히어로 ===== */
+.home-tagline {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 1rem;
+  color: var(--ifm-color-primary);
+  margin: -0.4rem 0 1.6rem;
+  letter-spacing: 0.02em;
+}
+
+/* 카드 아이콘 */
+.home-card__icon {
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.6rem;
+  display: inline-flex;
+}
+.home-card__icon svg { width: 26px; height: 26px; }
+
+/* ===== 최근 업데이트 ===== */
+.recent {
+  margin-top: 2.5rem;
+}
+.recent__heading {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.recent-col__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ifm-color-primary);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+.recent-col__title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.recent-col__more {
+  font-size: 0.82rem;
+}
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.recent-list li {
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+.recent-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.2rem;
+  text-decoration: none !important;
+  color: var(--ifm-color-emphasis-800);
+}
+.recent-item:hover {
+  color: var(--ifm-color-primary);
+}
+.recent-item__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent-item__date {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-500);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 특화(specialization) 태그 배지 - 외곽선형 */
+.badge--tag {
+  background: transparent;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  color: var(--ifm-color-emphasis-800);
+  font-weight: 500;
+}
+[data-theme='dark'] .badge--tag {
+  border-color: var(--ifm-color-emphasis-400);
+  color: var(--ifm-color-emphasis-800);
+}
+
+/* ===== 코드 폰트: JetBrains Mono (자체 호스팅) ===== */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+
+/* ===== 헤더(네비게이션 바) 미세 정리 ===== */
+.navbar {
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  backdrop-filter: saturate(1.1);
+}
+[data-theme='dark'] .navbar {
+  border-bottom-color: var(--ifm-color-emphasis-200);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== 상단 브랜드 표기: [방패] SecureNomad / Wiki ===== */
+.sn-brand { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+.sn-brand__home { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+.sn-brand__home:hover { text-decoration: none; }
+.sn-brand__name { font-weight: 600; color: var(--ifm-color-emphasis-600); white-space: nowrap; }
+.sn-brand__home:hover .sn-brand__name { color: var(--ifm-color-emphasis-800); }
+.sn-brand__sep { color: var(--ifm-color-emphasis-400); font-weight: 400; }
+.sn-brand__site { font-weight: 800; color: var(--ifm-navbar-link-color); text-decoration: none; white-space: nowrap; }
+.sn-brand__site:hover { color: var(--ifm-color-primary); text-decoration: none; }
+@media (max-width: 996px) { .sn-brand__name, .sn-brand__sep { display: none; } }
+
+/* ===== 본문 가독성 미세 조정 ===== */
+:root {
+  --ifm-paragraph-margin-bottom: 1.15rem;
+}
+/* 본문 링크는 hover 시에만 밑줄 */
+.markdown a:not(.card):not(.button) {
+  text-decoration: none;
+}
+.markdown a:not(.card):not(.button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ===== 404 페이지 ===== */
+.notfound {
+  max-width: 560px;
+  margin: 2rem auto;
+  text-align: center;
+}
+.notfound__code {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  letter-spacing: 0.05em;
+}
+.notfound__title {
+  font-size: 1.6rem;
+  margin: 0.6rem 0 0.4rem;
+}
+.notfound__desc {
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 1.6rem;
+}
+
+/* ===== 상단 Patch First 링크 (외부 사이트 — 강조 pill + 외부 화살표 유지) ===== */
+.navbar-patchfirst-link {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+.navbar-patchfirst-link:hover {
+  color: var(--ifm-color-primary-dark);
+}
+
+/* ===== 본문 이미지(다이어그램·스크린샷) 프레이밍 =====
+   다이어그램 다수가 다크 패널 배경으로 제작됨 → 라이트 기본 배경에서
+   테두리·둥근 모서리로 감싸 '의도된 도판'으로 보이게 한다. */
+.markdown img {
+  border-radius: 10px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+[data-theme='dark'] .markdown img {
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+/* ===== 유튜브 영상 임베드 (반응형 16:9) ===== */
+.yt-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 0 1.6rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: #000;
+}
+.yt-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
