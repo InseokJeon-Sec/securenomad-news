@@ -130,9 +130,7 @@ const config = {
         items: [
           {to: '/', label: 'News', position: 'left', activeBaseRegex: '^/(?!notes|privacy)'},
           {to: '/notes', label: 'Notes', position: 'left'},
-          {href: `${WIKI}/`, label: 'Wiki', position: 'left', target: '_self'},
-          {href: 'https://patch.securenomad.kr/', label: 'Patch First', position: 'left', target: '_blank', rel: 'noopener noreferrer', className: 'navbar-patchfirst-link'},
-          {href: 'https://securenomad.kr/about', target: '_self', label: 'Profile', position: 'right'},
+          {type: 'html', position: 'right', value: '<nav class="sn-sites" aria-label="SecureNomad 사이트"><a href="https://news.securenomad.kr/" aria-current="page">News</a><a href="https://patch.securenomad.kr/">Patch First</a><a href="https://wiki.securenomad.kr/">Wiki</a></nav>'},
         ],
       },
       footer: {
