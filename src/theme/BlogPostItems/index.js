@@ -1,7 +1,10 @@
 import React from 'react';
+import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
-import BlogPostItems from '@theme-original/BlogPostItems';
+import {BlogPostProvider} from '@docusaurus/plugin-content-blog/client';
+import BlogPostItem from '@theme/BlogPostItem';
+import {monthLabel} from '@site/src/components/postLabel';
 
 // 목록 첫 페이지(/ 와 /notes) 위에 이 사이트가 무엇을 올리는지 짧게 알린다.
 const INTRO = {
@@ -21,9 +24,12 @@ const INTRO = {
   },
 };
 
-export default function BlogPostItemsWrapper(props) {
+// 원래 BlogPostItems와 같지만, 달이 바뀌는 곳에 구분선을 넣고 첫 화면 맨 위 글을 강조한다.
+export default function BlogPostItems({items, component: Item = BlogPostItem}) {
   const {pathname} = useLocation();
   const intro = INTRO[pathname.replace(/\/$/, '') || '/'];
+  const isList = /^\/(notes\/?)?(page\/\d+\/?)?$/.test(pathname);
+  let prev = null;
   return (
     <>
       {intro && (
@@ -37,7 +43,21 @@ export default function BlogPostItemsWrapper(props) {
           </p>
         </section>
       )}
-      <BlogPostItems {...props} />
+      {items.map(({content: Content}, i) => {
+        const month = monthLabel(Content.metadata.date);
+        const divider = isList && prev !== null && month !== prev;
+        prev = month;
+        return (
+          <React.Fragment key={Content.metadata.permalink}>
+            {divider && <h2 className="news-month">{month}</h2>}
+            <BlogPostProvider content={Content}>
+              <Item className={clsx(intro && i === 0 && 'news-lead')}>
+                <Content />
+              </Item>
+            </BlogPostProvider>
+          </React.Fragment>
+        );
+      })}
     </>
   );
 }

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
 
@@ -6,6 +8,31 @@ import {themes as prismThemes} from 'prism-react-renderer';
 // 위키 문서로 가는 링크는 절대 주소(https://wiki.securenomad.kr/...)로 쓴다. 확인은 npm run check-links.
 
 const WIKI = 'https://wiki.securenomad.kr';
+
+// 목록 화면 오른쪽 칸용: News·Notes 최근 글 3개씩을 전역 데이터로 넘긴다(파일 이름 YYYY-MM-DD-slug.md 규칙 기준).
+function recentPlugin(context) {
+  const read = (dir, base) =>
+    fs.readdirSync(path.join(context.siteDir, dir))
+      .map((f) => /^(\d{4})-(\d{2})-(\d{2})-(.+)\.mdx?$/.exec(f))
+      .filter(Boolean)
+      .sort((a, b) => (a[0] < b[0] ? 1 : -1))
+      .slice(0, 3)
+      .map((m) => {
+        const src = fs.readFileSync(path.join(context.siteDir, dir, m[0]), 'utf8');
+        const t = /^title:\s*(.+)$/m.exec(src);
+        return {
+          title: t ? t[1].trim().replace(/^['"]|['"]$/g, '') : m[4],
+          date: `${m[1]}-${m[2]}-${m[3]}`,
+          permalink: `${base}/${m[1]}/${m[2]}/${m[3]}/${m[4]}`,
+        };
+      });
+  return {
+    name: 'news-recent',
+    async contentLoaded({actions}) {
+      actions.setGlobalData({news: read('news', ''), notes: read('notes', '/notes')});
+    },
+  };
+}
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -77,6 +104,7 @@ const config = {
   ],
 
   plugins: [
+    recentPlugin,
     [
       '@docusaurus/plugin-content-blog',
       /** @type {import('@docusaurus/plugin-content-blog').Options} */
