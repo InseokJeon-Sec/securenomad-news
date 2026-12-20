@@ -1,0 +1,158 @@
+/* 보안 사고 아카이브: 목록(/incidents)과 상세 요약 표 */
+
+/* ---------- 배지 ---------- */
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-800);
+}
+.chip_type[data-v='랜섬웨어'] { background: #fde8e8; color: #9b1c1c; }
+.chip_type[data-v='정보 유출'] { background: #fff1e0; color: #9a4a06; }
+.chip_type[data-v='공급망'] { background: #ede9fe; color: #5b21b6; }
+.chip_type[data-v='자산 탈취'] { background: #fef3c7; color: #854d0e; }
+.chip_type[data-v='OT 조작'] { background: #e0f2fe; color: #075985; }
+.chip_type[data-v='계정 탈취'] { background: #fce7f3; color: #9d174d; }
+.chip_type[data-v='장애(공격 아님)'] { background: transparent; color: var(--ifm-color-emphasis-700); box-shadow: inset 0 0 0 1px var(--ifm-color-emphasis-400); }
+[data-theme='dark'] .chip_type[data-v='랜섬웨어'] { background: #4c1d1d; color: #fca5a5; }
+[data-theme='dark'] .chip_type[data-v='정보 유출'] { background: #4a2c0e; color: #fdba74; }
+[data-theme='dark'] .chip_type[data-v='공급망'] { background: #352a5c; color: #c4b5fd; }
+[data-theme='dark'] .chip_type[data-v='자산 탈취'] { background: #4a3a0e; color: #fcd34d; }
+[data-theme='dark'] .chip_type[data-v='OT 조작'] { background: #0c3a52; color: #7dd3fc; }
+[data-theme='dark'] .chip_type[data-v='계정 탈취'] { background: #4a1530; color: #f9a8d4; }
+
+.chip_scale { min-width: 2.2em; text-align: center; }
+.chip_scale[data-v='대'] { background: var(--ifm-color-primary); color: #fff; }
+.chip_scale[data-v='중'] { background: rgba(15, 118, 110, 0.14); color: var(--ifm-color-primary-darker); }
+.chip_scale[data-v='소'] { background: transparent; color: var(--ifm-color-emphasis-700); box-shadow: inset 0 0 0 1px var(--ifm-color-emphasis-300); }
+.chip_scale[data-v='미확인'] { background: transparent; color: var(--ifm-color-emphasis-600); box-shadow: inset 0 0 0 1px var(--ifm-color-emphasis-300); font-weight: 500; }
+[data-theme='dark'] .chip_scale[data-v='대'] { color: #062a26; }
+[data-theme='dark'] .chip_scale[data-v='중'] { background: rgba(60, 201, 182, 0.16); color: var(--ifm-color-primary); }
+
+/* ---------- 목록: 집계 ---------- */
+.archive { margin-top: 1.25rem; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+.stat {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat b { font-size: 1.6rem; line-height: 1.2; color: var(--ifm-color-primary); font-weight: 700; }
+.stat b.statText { font-size: 1.05rem; line-height: 1.5; color: var(--ifm-color-emphasis-900); }
+.stat span { font-size: 0.8125rem; color: var(--ifm-color-emphasis-700); }
+
+/* ---------- 목록: 필터 ---------- */
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin-bottom: 0.75rem; }
+.filter { display: flex; flex-direction: column; gap: 2px; font-size: 0.75rem; color: var(--ifm-color-emphasis-700); }
+.filter select {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  padding: 5px 28px 5px 10px;
+  min-width: 7.5rem;
+}
+.reset {
+  font: inherit;
+  font-size: 0.8125rem;
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.count { margin-left: auto; font-size: 0.8125rem; color: var(--ifm-color-emphasis-700); padding-bottom: 6px; }
+
+/* ---------- 목록: 표 ---------- */
+.archive .table { display: table; width: 100%; border-collapse: collapse; font-size: 0.875rem; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.archive .table thead { background: none; }
+.archive .table thead th, .archive .table thead tr {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-700);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+.archive .table tbody tr { background: none; border: 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
+.archive .table td { border: 0; padding: 9px 8px; vertical-align: top; }
+.archive .table tr:nth-child(2n) { background: none; }
+.cDate { white-space: nowrap; color: var(--ifm-color-emphasis-700); font-variant-numeric: tabular-nums; }
+.cTitle a { font-weight: 600; color: var(--ifm-font-color-base); }
+.cTitle a:hover { color: var(--ifm-color-primary); text-decoration: none; }
+.cId { display: block; font-size: 0.75rem; color: var(--ifm-color-emphasis-600); font-variant-numeric: tabular-nums; }
+.cCountry, .cSector, .cVector, .cStatus { white-space: nowrap; }
+.empty { text-align: center; color: var(--ifm-color-emphasis-600); padding: 2rem 0 !important; }
+
+/* 좁은 화면: 한 건을 카드처럼 */
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr; gap: 8px; }
+  .stat { flex-direction: row; align-items: baseline; gap: 10px; padding: 10px 12px; }
+  .stat b { font-size: 1.25rem; }
+  .stat b.statText { font-size: 0.95rem; white-space: nowrap; }
+  .filter { flex: 1 1 40%; }
+  .filter select { width: 100%; min-width: 0; }
+  .count { margin-left: 0; }
+  .archive .table thead { display: none; }
+  .archive .table, .archive .table tbody { display: block; }
+  .archive .table tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 8px;
+    padding: 12px 0;
+  }
+  .archive .table td { padding: 0; }
+  .cDate { grid-column: 1; grid-row: 1; font-size: 0.8125rem; }
+  .cType { grid-column: 2; grid-row: 1; }
+  .cScale { grid-column: 3; grid-row: 1; justify-self: end; }
+  .cTitle { grid-column: 1 / -1; grid-row: 2; }
+  .cTitle .cId { display: inline; margin-left: 6px; }
+  .cCountry, .cSector, .cVector, .cStatus { grid-row: 3; font-size: 0.8125rem; color: var(--ifm-color-emphasis-700); }
+  .cCountry { grid-column: 1; }
+  .cSector { grid-column: 2; }
+  .cStatus { grid-column: 3; justify-self: end; }
+  .cVector { grid-column: 1 / -1; grid-row: 4; }
+  .cVector::before { content: '침투 경로 · '; color: var(--ifm-color-emphasis-600); }
+  .empty { grid-column: 1 / -1; }
+}
+
+/* ---------- 상세: 요약 표 ---------- */
+.facts {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: 8px;
+  padding: 14px 16px 10px;
+  margin: 0 0 2rem;
+  font-size: 0.875rem;
+}
+.factsHead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.incId { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.status { margin-left: auto; font-size: 0.8125rem; color: var(--ifm-color-emphasis-700); }
+.factGrid { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.factRow { display: grid; grid-template-columns: 7.5rem 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--ifm-color-emphasis-100); }
+.factRow dt { font-weight: 600; color: var(--ifm-color-emphasis-700); margin: 0; }
+.factRow dd { margin: 0; }
+.muted { color: var(--ifm-color-emphasis-600); }
+.factsFoot { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 0.8125rem; color: var(--ifm-color-emphasis-600); }
+@media (max-width: 760px) {
+  .factGrid { grid-template-columns: 1fr; }
+  .factRow { grid-template-columns: 6.5rem 1fr; }
+}

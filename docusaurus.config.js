@@ -34,6 +34,48 @@ function recentPlugin(context) {
   };
 }
 
+// 보안 사고 아카이브(/incidents): 사고 파일(incidents/inc-YYYY-NNN.md)의 프런트매터를 모아 목록용 전역 데이터로 넘긴다.
+// 고정 선택지(src/data/incident-vocab.json)에 없는 값이나 빠진 항목이 있으면 빌드를 멈춘다.
+const VOCAB = JSON.parse(fs.readFileSync(new URL('./src/data/incident-vocab.json', import.meta.url), 'utf8'));
+const DATE_RE = /^(\d{4}-\d{2}(-\d{2})?|미상)$/;   // YYYY-MM-DD, 날짜를 모르면 YYYY-MM 또는 미상
+
+function incidentsIndexPlugin() {
+  return {
+    name: 'incidents-index',
+    async allContentLoaded({allContent, actions}) {
+      const docs = allContent['docusaurus-plugin-content-docs']?.incidents?.loadedVersions?.[0]?.docs ?? [];
+      const errors = [];
+      const items = docs
+        .filter((d) => d.frontMatter.inc_id)
+        .map((d) => {
+          const f = d.frontMatter;
+          const where = `${d.source}`;
+          const need = (k) => { if (f[k] === undefined || f[k] === '') errors.push(`${where}: ${k} 없음`); };
+          ['inc_id', 'org', 'country', 'sector', 'type', 'vector', 'actor_type', 'confidence', 'scale', 'status',
+            'occurred', 'detected', 'disclosed', 'impact'].forEach(need);
+          for (const k of ['sector', 'type', 'vector', 'actor_type', 'confidence', 'scale', 'status']) {
+            if (f[k] !== undefined && !VOCAB[k].includes(f[k])) errors.push(`${where}: ${k} "${f[k]}"는 고정 선택지에 없음`);
+          }
+          if (f.country && !VOCAB.country[f.country]) errors.push(`${where}: country "${f.country}"는 incident-vocab.json에 없음`);
+          for (const k of ['occurred', 'detected', 'disclosed']) {
+            if (f[k] !== undefined && !DATE_RE.test(String(f[k]))) errors.push(`${where}: ${k} "${f[k]}"는 따옴표 친 YYYY-MM-DD·YYYY-MM·미상이어야 함`);
+          }
+          if (!/^INC-\d{4}-\d{3}$/.test(f.inc_id)) errors.push(`${where}: inc_id 형식 INC-YYYY-NNN`);
+          return {
+            id: f.inc_id, title: d.title, permalink: d.permalink, org: f.org, country: f.country,
+            sector: f.sector, type: f.type, vector: f.vector, actor_type: f.actor_type, confidence: f.confidence,
+            scale: f.scale, status: f.status, disclosed: String(f.disclosed), occurred: String(f.occurred),
+          };
+        })
+        .sort((a, b) => (a.disclosed === b.disclosed ? (a.id < b.id ? 1 : -1) : a.disclosed < b.disclosed ? 1 : -1));
+      const ids = items.map((i) => i.id);
+      ids.filter((id, i) => ids.indexOf(id) !== i).forEach((id) => errors.push(`사고 번호 중복: ${id}`));
+      if (errors.length) throw new Error(`사고 아카이브 프런트매터 오류\n- ${errors.join('\n- ')}`);
+      actions.setGlobalData({items});
+    },
+  };
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'SecureNomad News',
@@ -105,6 +147,17 @@ const config = {
 
   plugins: [
     recentPlugin,
+    incidentsIndexPlugin,
+    [
+      '@docusaurus/plugin-content-docs',
+      ({
+        id: 'incidents',               // 보안 사고 아카이브: 사고 한 건 = 파일 하나. 주소는 /incidents/inc-2026-001
+        path: 'incidents',
+        routeBasePath: 'incidents',
+        sidebarPath: false,
+        breadcrumbs: false,
+      }),
+    ],
     [
       '@docusaurus/plugin-content-blog',
       /** @type {import('@docusaurus/plugin-content-blog').Options} */
@@ -156,8 +209,9 @@ const config = {
         title: 'SecureNomad',
         logo: {alt: 'SecureNomad Logo', src: 'img/logo.svg'},
         items: [
-          {to: '/', label: 'News', position: 'left', activeBaseRegex: '^/(?!notes|privacy)'},
+          {to: '/', label: 'News', position: 'left', activeBaseRegex: '^/(?!notes|incidents|privacy)'},
           {to: '/notes', label: 'Notes', position: 'left'},
+          {to: '/incidents', label: 'Incidents', position: 'left', activeBaseRegex: '^/incidents'},
           {type: 'html', position: 'right', value: '<nav class="sn-sites" aria-label="SecureNomad 사이트"><a href="https://news.securenomad.kr/" aria-current="page">News</a><a href="https://patch.securenomad.kr/">Patch First</a><a href="https://wiki.securenomad.kr/">Wiki</a></nav>'},
         ],
       },

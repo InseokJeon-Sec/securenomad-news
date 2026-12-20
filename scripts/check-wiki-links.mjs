@@ -19,7 +19,7 @@ try {
 const known = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/\/$/, '')));
 
 let bad = 0, total = 0;
-for (const dir of ['news', 'notes']) {
+for (const dir of ['news', 'notes', 'incidents']) {
   for (const name of fs.readdirSync(dir).filter((f) => /\.mdx?$/.test(f) && !f.startsWith('_'))) {
     const text = fs.readFileSync(path.join(dir, name), 'utf8');
     for (const m of text.matchAll(/https:\/\/wiki\.securenomad\.kr(\/[^\s)"'#>]*)?/g)) {

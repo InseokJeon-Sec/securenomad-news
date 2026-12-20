@@ -25,6 +25,15 @@ npm run check-links    # 위키로 가는 링크가 실제로 있는지 확인
 - 유튜브 영상은 `import YouTube from '@site/src/components/YouTube';` 후 `<YouTube id="영상ID" title="제목"/>`.
 - 옮겨 온 글의 `last_update`는 위키에서의 마지막 수정일입니다. 글을 고치면 지워도 됩니다.
 
+## 보안 사고 아카이브 (`/incidents`)
+
+브리핑에서 다룬 사고를 한 건씩 같은 형식으로 쌓습니다. 사고 한 건 = `incidents/inc-YYYY-NNN.md` 파일 하나(템플릿 `incidents/_template.md`), 주소는 `/incidents/inc-2026-001`.
+
+- 업종·유형·침투 경로·공격자 유형·확인 수준·규모·상태·국가는 **고정 선택지**(`src/data/incident-vocab.json`)에서만 고릅니다. 없는 값을 쓰거나 날짜를 따옴표 없이 쓰면 빌드가 실패합니다(`docusaurus.config.js`의 `incidentsIndexPlugin`).
+- 선택지를 바꾸면 기존 사고 파일도 함께 고칩니다. 사고 번호는 바꾸지 않습니다.
+- 본문 순서: 세 줄 요약 → 타임라인 → 무엇이 어떻게 뚫렸나 → 피해 → 대응과 결과 → 시사점 → 출처·수정 이력. 재현 방법·PoC는 넣지 않습니다.
+- 목록 화면은 `src/components/Incidents/List.js`, 상세 화면 위 요약 표는 `Facts.js`(`src/theme/DocItem/Content`에서 끼워 넣음).
+
 ## 이 사이트를 읽는 곳
 
 - **Patch First**(`securenomad-patch`): `news/` 글의 CVE 번호를 모아 취약점과 연결합니다.
