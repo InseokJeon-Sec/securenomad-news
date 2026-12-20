@@ -102,36 +102,47 @@
 .cCountry, .cSector, .cVector, .cStatus { white-space: nowrap; }
 .empty { text-align: center; color: var(--ifm-color-emphasis-600); padding: 2rem 0 !important; }
 
-/* 좁은 화면: 한 건을 카드처럼 */
+/* 좁은 화면: 집계는 한 줄씩 작게, 필터는 2×2, 한 건은 3줄 카드 */
 @media (max-width: 760px) {
-  .stats { grid-template-columns: 1fr; gap: 8px; }
-  .stat { flex-direction: row; align-items: baseline; gap: 10px; padding: 10px 12px; }
-  .stat b { font-size: 1.25rem; }
-  .stat b.statText { font-size: 0.95rem; white-space: nowrap; }
-  .filter { flex: 1 1 40%; }
-  .filter select { width: 100%; min-width: 0; }
-  .count { margin-left: 0; }
+  .archive { margin-top: 0.75rem; }
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    border: 1px solid var(--ifm-color-emphasis-200);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 0.75rem;
+  }
+  .stat { flex-direction: row; align-items: baseline; gap: 8px; padding: 2px 0; border: 0; border-radius: 0; }
+  .stat b, .stat b.statText { font-size: 0.9375rem; white-space: nowrap; }
+  .stat span { font-size: 0.75rem; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 0.25rem; }
+  .filter { flex-direction: row; align-items: center; gap: 6px; }
+  .filter span { flex: none; width: 2.2em; }
+  .filter select { width: 100%; min-width: 0; padding: 4px 24px 4px 8px; font-size: 0.8125rem; }
+  .reset, .count { grid-column: auto; margin: 0; padding: 2px 0; font-size: 0.75rem; }
+  .count { text-align: right; }
   .archive .table thead { display: none; }
   .archive .table, .archive .table tbody { display: block; }
   .archive .table tbody tr {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 4px 8px;
-    padding: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 3px;
+    padding: 10px 0;
   }
-  .archive .table td { padding: 0; }
-  .cDate { grid-column: 1; grid-row: 1; font-size: 0.8125rem; }
-  .cType { grid-column: 2; grid-row: 1; }
-  .cScale { grid-column: 3; grid-row: 1; justify-self: end; }
-  .cTitle { grid-column: 1 / -1; grid-row: 2; }
-  .cTitle .cId { display: inline; margin-left: 6px; }
-  .cCountry, .cSector, .cVector, .cStatus { grid-row: 3; font-size: 0.8125rem; color: var(--ifm-color-emphasis-700); }
-  .cCountry { grid-column: 1; }
-  .cSector { grid-column: 2; }
-  .cStatus { grid-column: 3; justify-self: end; }
-  .cVector { grid-column: 1 / -1; grid-row: 4; }
-  .cVector::before { content: '침투 경로 · '; color: var(--ifm-color-emphasis-600); }
-  .empty { grid-column: 1 / -1; }
+  .archive .table td { padding: 0; display: block; }
+  .cDate { order: 1; font-size: 0.75rem; }
+  .cType { order: 2; }
+  .cScale { order: 3; margin-left: auto; }
+  .cTitle { order: 4; flex: 1 1 100%; line-height: 1.4; }
+  .cTitle a { font-size: 0.9375rem; }
+  .cTitle .cId { display: none; }
+  .cCountry, .cSector, .cVector, .cStatus { order: 5; font-size: 0.75rem; color: var(--ifm-color-emphasis-700); white-space: nowrap; }
+  .cSector::before, .cVector::before, .cStatus::before { content: '·'; margin-right: 6px; color: var(--ifm-color-emphasis-400); }
+  .cVector::before { content: '· 침투'; }
+  .empty { flex: 1 1 100%; }
 }
 
 /* ---------- 상세: 요약 표 ---------- */
