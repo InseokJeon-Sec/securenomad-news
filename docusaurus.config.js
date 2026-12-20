@@ -40,6 +40,7 @@ const VOCAB = JSON.parse(fs.readFileSync(new URL('./src/data/incident-vocab.json
 const DATE_RE = /^(\d{4}-\d{2}(-\d{2})?|미상)$/;   // YYYY-MM-DD, 날짜를 모르면 YYYY-MM 또는 미상
 
 function incidentsIndexPlugin() {
+  let index = [];
   return {
     name: 'incidents-index',
     async allContentLoaded({allContent, actions}) {
@@ -72,6 +73,22 @@ function incidentsIndexPlugin() {
       ids.filter((id, i) => ids.indexOf(id) !== i).forEach((id) => errors.push(`사고 번호 중복: ${id}`));
       if (errors.length) throw new Error(`사고 아카이브 프런트매터 오류\n- ${errors.join('\n- ')}`);
       actions.setGlobalData({items});
+      index = items;
+    },
+    // 대문(securenomad.kr) News 카드의 "최근 보안 사고"가 읽는 파일: /incidents/index.json
+    async postBuild({outDir}) {
+      const outage = (i) => i.type === '장애(공격 아님)';
+      const body = {
+        updated: new Date().toISOString(),
+        total: index.length,
+        kr: index.filter((i) => i.country === 'KR').length,
+        global: index.filter((i) => i.country !== 'KR').length,
+        outage: index.filter(outage).length,
+        items: index.map(({id, title, permalink, country, sector, type, scale, status, disclosed}) =>
+          ({id, title, url: `https://news.securenomad.kr${permalink}`, country, sector, type, scale, status, disclosed})),
+      };
+      fs.mkdirSync(path.join(outDir, 'incidents'), {recursive: true});
+      fs.writeFileSync(path.join(outDir, 'incidents', 'index.json'), JSON.stringify(body));
     },
   };
 }
