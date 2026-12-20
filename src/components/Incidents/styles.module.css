@@ -167,3 +167,38 @@
   .factGrid { grid-template-columns: 1fr; }
   .factRow { grid-template-columns: 6.5rem 1fr; }
 }
+
+/* ---------- News·Notes 목록: 최근 사고 (Recent.js) ---------- */
+.recentMeta { display: flex; align-items: center; gap: 6px; margin-top: 0.25rem; }
+.recentMeta time { margin: 0 !important; }
+.recentInline, .related {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  padding: 10px 12px 4px;
+  margin: 0 0 1.5rem;
+}
+.recentInline { display: none; }
+@media (max-width: 996px) { .recentInline { display: block; } }
+.recentHead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 0.8125rem; }
+.recentHead span { font-weight: 700; color: var(--ifm-color-emphasis-700); }
+.recentHead a { font-weight: 600; }
+.recentInline ul, .related ul { list-style: none; margin: 0; padding: 0; }
+.recentInline li, .related li { border-top: 1px solid var(--ifm-color-emphasis-100); }
+.recentInline li a, .related li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--ifm-font-color-base);
+  font-size: 0.875rem;
+  font-weight: 560;
+}
+.recentInline li a:hover, .related li a:hover { color: var(--ifm-color-primary); text-decoration: none; }
+.recentTitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 글 끝 "이 글에서 다룬 사고" (Related.js) */
+.related { margin: 2.5rem 0 0.5rem; border-left: 3px solid var(--ifm-color-primary); }
+.related .recentTitle { white-space: normal; }
+/* 강조 카드 뒤 간격 보정: custom.css의 "news-lead + *" 음수 여백을 이 상자가 받으므로 다음 글에 다시 준다 */
+.recentInline + article { margin-top: -4rem; }
+@media (max-width: 996px) { .recentInline + article { margin-top: -2.5rem; } }

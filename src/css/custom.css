@@ -195,7 +195,7 @@ code {
 }
 .blog-list-page article.news-lead h2 { font-size: 1.6rem; }
 .blog-list-page main article.news-lead + * { margin-top: -4rem; }
-[data-theme='dark'] .blog-list-page article.news-lead { background: rgba(60, 201, 182, 0.09); }
+[data-theme='dark'].blog-list-page article.news-lead { background: rgba(60, 201, 182, 0.09); }
 
 /* 달 구분선 */
 .news-month {
@@ -299,7 +299,7 @@ code {
   padding: 1.1rem 1.3rem 1.1rem 2.6rem;
 }
 .blog-post-page h2#이번-주-한눈에-보기 + ol li + li { margin-top: 0.5rem; }
-[data-theme='dark'] .blog-post-page h2#이번-주-한눈에-보기 + ol { background: rgba(60, 201, 182, 0.09); }
+[data-theme='dark'].blog-post-page h2#이번-주-한눈에-보기 + ol { background: rgba(60, 201, 182, 0.09); }
 
 /* ===== 휴대폰: 첫 화면이 소개와 첫 카드로 다 차지 않게 ===== */
 @media (max-width: 600px) {

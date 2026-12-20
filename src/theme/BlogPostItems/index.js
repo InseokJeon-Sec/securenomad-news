@@ -5,6 +5,7 @@ import {useLocation} from '@docusaurus/router';
 import {BlogPostProvider} from '@docusaurus/plugin-content-blog/client';
 import BlogPostItem from '@theme/BlogPostItem';
 import {monthLabel} from '@site/src/components/postLabel';
+import RecentIncidents from '@site/src/components/Incidents/Recent';
 
 // 목록 첫 페이지(/ 와 /notes) 위에 이 사이트가 무엇을 올리는지 짧게 알린다.
 const INTRO = {
@@ -13,6 +14,7 @@ const INTRO = {
     title: '이번 주 보안 소식',
     desc: '매주 월요일 지난 한 주의 보안 소식을 주간 브리핑으로 묶고, 큰 사고나 취약점은 따로 정리합니다.',
     other: {to: '/notes', label: 'Notes 보기'},
+    incidents: true,
     rss: '/rss.xml',
   },
   '/notes': {
@@ -20,6 +22,7 @@ const INTRO = {
     title: '그때그때 남기는 이슈 메모',
     desc: '직접 써 보고 겪은 일, 따로 기록해 둘 만한 보안 이슈를 짧게 남깁니다.',
     other: {to: '/', label: 'News 보기'},
+    incidents: true,
     rss: '/notes/rss.xml',
   },
 };
@@ -39,6 +42,7 @@ export default function BlogPostItems({items, component: Item = BlogPostItem}) {
           <p className="news-intro__desc">{intro.desc}</p>
           <p className="news-intro__links">
             <Link to={intro.other.to}>{intro.other.label} →</Link>
+            {intro.incidents && <Link to="/incidents">사고 아카이브 →</Link>}
             <a href={intro.rss}>RSS</a>
           </p>
         </section>
@@ -55,6 +59,8 @@ export default function BlogPostItems({items, component: Item = BlogPostItem}) {
                 <Content />
               </Item>
             </BlogPostProvider>
+            {/* 휴대폰 첫 화면: 오른쪽 칸이 없으니 강조 카드 바로 아래에 최근 사고 */}
+            {intro && i === 0 && <RecentIncidents variant="inline" />}
           </React.Fragment>
         );
       })}

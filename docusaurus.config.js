@@ -66,6 +66,7 @@ function incidentsIndexPlugin() {
             id: f.inc_id, title: d.title, permalink: d.permalink, org: f.org, country: f.country,
             sector: f.sector, type: f.type, vector: f.vector, actor_type: f.actor_type, confidence: f.confidence,
             scale: f.scale, status: f.status, disclosed: String(f.disclosed), occurred: String(f.occurred),
+            related: (f.related || []).map((r) => r.to),   // 브리핑·Notes 글 끝 "이 글에서 다룬 사고"용
           };
         })
         .sort((a, b) => (a.disclosed === b.disclosed ? (a.id < b.id ? 1 : -1) : a.disclosed < b.disclosed ? 1 : -1));
