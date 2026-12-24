@@ -230,7 +230,7 @@ const config = {
           {to: '/', label: 'News', position: 'left', activeBaseRegex: '^/(?!notes|incidents|privacy)'},
           {to: '/notes', label: 'Notes', position: 'left'},
           {to: '/incidents', label: 'Incidents', position: 'left', activeBaseRegex: '^/incidents'},
-          {type: 'html', position: 'right', value: '<nav class="sn-sites" aria-label="SecureNomad 사이트"><a href="https://news.securenomad.kr/" aria-current="page">News</a><a href="https://patch.securenomad.kr/">Patch First</a><a href="https://wiki.securenomad.kr/">Wiki</a></nav>'},
+          {type: 'html', position: 'right', value: '<nav class="sn-sites" aria-label="SecureNomad 사이트"><a href="https://news.securenomad.kr/" aria-current="page">News</a><a href="https://patch.securenomad.kr/">Patch First</a><a href="https://wiki.securenomad.kr/">Wiki</a><a href="https://control.securenomad.kr/">Control</a></nav>'},
         ],
       },
       footer: {
