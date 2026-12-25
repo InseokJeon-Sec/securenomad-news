@@ -94,6 +94,37 @@ function incidentsIndexPlugin() {
   };
 }
 
+const SECTION = {default: 'News', notes: 'Notes', incidents: 'Incidents'};
+
+// 대문(securenomad.kr) 전체 찾기가 읽는 목록: /search.json. 글·문서의 제목, 주소, 한 줄 설명, 날짜만 담는다.
+function searchListPlugin(context) {
+  let list = [];
+  return {
+    name: 'search-list',
+    async allContentLoaded({allContent}) {
+      const site = context.siteConfig.url.replace(/\/$/, '');
+      const out = [];
+      for (const [id, c] of Object.entries(allContent['docusaurus-plugin-content-blog'] ?? {})) {
+        for (const p of c.blogPosts ?? []) {
+          const m = p.metadata;
+          if (m.unlisted || m.frontMatter?.draft) continue;
+          out.push({t: m.title, s: SECTION[id] ?? id, d: new Date(m.date).toISOString().slice(0, 10), u: site + m.permalink, x: (m.description || '').slice(0, 140)});
+        }
+      }
+      for (const [id, c] of Object.entries(allContent['docusaurus-plugin-content-docs'] ?? {})) {
+        for (const d of c.loadedVersions?.[0]?.docs ?? []) {
+          if (d.unlisted || d.draft) continue;
+          out.push({t: d.title, s: SECTION[id] ?? id, u: site + d.permalink, x: (d.description || '').slice(0, 140)});
+        }
+      }
+      list = out;
+    },
+    async postBuild({outDir}) {
+      fs.writeFileSync(path.join(outDir, 'search.json'), JSON.stringify(list));
+    },
+  };
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'SecureNomad News',
@@ -166,6 +197,7 @@ const config = {
   plugins: [
     recentPlugin,
     incidentsIndexPlugin,
+    searchListPlugin,
     [
       '@docusaurus/plugin-content-docs',
       ({
